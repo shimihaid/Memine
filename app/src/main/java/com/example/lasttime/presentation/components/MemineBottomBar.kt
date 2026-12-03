@@ -33,11 +33,21 @@ import com.example.lasttime.R
 import com.example.lasttime.ui.theme.GrayText
 import com.example.lasttime.ui.theme.PrimaryNavy
 
+/**
+ * 🐥 As Duas Abas Principais do App
+ */
 enum class MemineTab {
     ATIVIDADES,
     CALENDARIO
 }
 
+/**
+ * 🐥 A Barra Inferior com Botões (MemineBottomBar)!
+ * É a barra fixa na parte de baixo do celular com:
+ * 1. O botão "Atividades" (à esquerda)
+ * 2. O botão grande com "+" (no centro, para criar tarefa)
+ * 3. O botão "Calendário" (à direita)
+ */
 @Composable
 fun MemineBottomBar(
     currentTab: MemineTab,
@@ -57,7 +67,7 @@ fun MemineBottomBar(
                 .height(76.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Aba Atividades (Esquerda)
+            // 📖 Aba Atividades (Esquerda)
             val isAtividades = currentTab == MemineTab.ATIVIDADES
             Box(
                 modifier = Modifier
@@ -87,7 +97,7 @@ fun MemineBottomBar(
                 }
             }
 
-            // Centro: Botão Nova atividade (+)
+            // ➕ Botão Redondinho do Centro (Nova atividade)
             Box(
                 modifier = Modifier
                     .weight(1.2f)
@@ -125,7 +135,7 @@ fun MemineBottomBar(
                 }
             }
 
-            // Aba Calendário (Direita)
+            // 📅 Aba Calendário (Direita)
             val isCalendario = currentTab == MemineTab.CALENDARIO
             Box(
                 modifier = Modifier
