@@ -43,13 +43,9 @@ import com.example.lasttime.ui.theme.PrimaryNavy
 import java.time.LocalDate
 
 /**
- * Tela do Calendário integrando o componente nativo CalendarView do Android Studio (android.widget.CalendarView).
- *
- * Ao selecionar uma data no bloquinho do calendário, um botão "Adicionar Atividade Nesta Data" é exibido,
- * permitindo abrir o formulário já com a data pré-selecionada.
- *
- * @param onDayClick Callback acionado ao tocar em uma data do calendário.
- * @param onAddActivityForDate Callback para abrir o modal de nova atividade injetando a data selecionada.
+ * 🐥 A Tela do Folhinha/Calendário (CalendarScreen)!
+ * Mostra o calendário oficial do Android Studio. Quando você clica em um dia,
+ * aparece um botão azul para criar uma tarefa exatamente no dia em que você clicou!
  */
 @Composable
 fun CalendarScreen(
@@ -57,7 +53,7 @@ fun CalendarScreen(
     onDayClick: (LocalDate) -> Unit = {},
     onAddActivityForDate: (LocalDate) -> Unit = {}
 ) {
-    // Guarda a data selecionada no CalendarView
+    // Guarda o dia em que você clicou com o dedinho
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
 
     Box(
@@ -85,7 +81,7 @@ fun CalendarScreen(
                         .fillMaxWidth()
                         .padding(8.dp)
                 ) {
-                    // Renderiza o CalendarView nativo do Android Studio no Jetpack Compose
+                    // O componente de folhinha de calendário original do Android
                     AndroidView(
                         factory = { context ->
                             CalendarView(context).apply {
@@ -103,7 +99,7 @@ fun CalendarScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            // Exibição da data selecionada e botão de adicionar atividade
+            // Se você clicou em uma data, mostra o cartão com a opção de criar uma tarefa
             if (selectedDate != null) {
                 val date = selectedDate!!
 
@@ -134,7 +130,7 @@ fun CalendarScreen(
 
                         Spacer(Modifier.height(12.dp))
 
-                        // Botão para adicionar atividade já com esta data injetada
+                        // ➕ O botão azul que abre o formulário com a data já preenchida!
                         Button(
                             onClick = { onAddActivityForDate(date) },
                             colors = ButtonDefaults.buttonColors(containerColor = PrimaryNavy),

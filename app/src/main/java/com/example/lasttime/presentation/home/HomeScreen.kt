@@ -58,11 +58,9 @@ import com.example.lasttime.ui.theme.TabSelectedBg
 import com.example.lasttime.ui.theme.TabUnselectedBg
 
 /**
- * ==============================================================================
- * TELA PRINCIPAL (HOME) - VIEW DO MVVM
- * ==============================================================================
- * A tela é super simples: lê a lista de atividades e categorias diretamente
- * da HomeViewModel e desenha na tela.
+ * 🐥 A Tela do Celular Desenha Tudo Aqui (HomeScreen)!
+ * É a página inicial bonitinha. Ela lê o riozinho de tarefas da HomeViewModel
+ * e desenha os blocos brancos com os nomes e botões na tela!
  */
 @Composable
 fun HomeScreen(
@@ -70,13 +68,14 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    // 1. Lê as atividades e categorias diretamente da ViewModel!
+    // 🌊 1. Lê a lista de tarefinhas e categorias que vêm direto da ViewModel
     val activities by viewModel.activities.collectAsStateWithLifecycle()
     val dbCategories by viewModel.categories.collectAsStateWithLifecycle()
 
     val categories = dbCategories.ifEmpty { listOf("Trabalho", "Pessoal", "Plantas") }
     val tabs = remember(categories) { listOf("Todos") + categories }
 
+    // Qual gavetinha/aba você está olhando agora
     var selectedTab by remember { mutableStateOf("Todos") }
 
     Box(
@@ -94,7 +93,7 @@ fun HomeScreen(
             Spacer(Modifier.height(8.dp))
 
             // =========================================================
-            // ABAS DE CATEGORIAS
+            // 🏷️ ABAS DE CATEGORIAS (As gavetinhas de cima)
             // =========================================================
             Row(
                 modifier = Modifier
@@ -141,7 +140,7 @@ fun HomeScreen(
             Spacer(Modifier.height(10.dp))
 
             // =========================================================
-            // LISTA DE ATIVIDADES
+            // 📋 LISTA DE TAREFINHAS
             // =========================================================
             val categoriesToShow = if (selectedTab == "Todos") categories else listOf(selectedTab)
 
@@ -192,7 +191,7 @@ fun HomeScreen(
                                             ActivityItemRow(
                                                 activity = activity,
                                                 onClick = { onActivityClick(activity.id) },
-                                                // Chama a função da ViewModel diretamente!
+                                                // Chama a função do cérebro (ViewModel) para bater o carimbo de HOJE!
                                                 onMarkToday = { viewModel.markToday(activity.id) }
                                             )
                                         }
@@ -207,7 +206,7 @@ fun HomeScreen(
     }
 }
 
-/** Linha individual de cada atividade */
+/** 🐥 Cada linhazinha branca de uma tarefinha na lista */
 @Composable
 private fun ActivityItemRow(
     activity: Activity,
@@ -241,6 +240,7 @@ private fun ActivityItemRow(
             )
         }
 
+        // 🔘 O botão com o V de feito!
         IconButton(
             onClick = onMarkToday,
             modifier = Modifier.size(40.dp)
@@ -255,7 +255,7 @@ private fun ActivityItemRow(
     }
 }
 
-/** Cabeçalho da categoria */
+/** 🐥 O cabeçalho azul bonitinho da categoria */
 @Composable
 fun CategorySectionHeader(
     title: String,

@@ -20,6 +20,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
+/**
+ * 🐥 O que são os Estados da Tela de Histórico?
+ * Diz para a tela se ela deve mostrar a roda girando (Loading),
+ * uma mensagem de erro (Error) ou as tarefas e post-its prontos (Success)!
+ */
 sealed interface HistoryUiState {
     data object Loading : HistoryUiState
     data class Success(
@@ -31,14 +36,20 @@ sealed interface HistoryUiState {
     data class Error(val message: String) : HistoryUiState
 }
 
+/**
+ * 🐥 O Cérebro do Histórico & Kanban!
+ * Este cérebro escuta o "riozinho" (Flow) de tarefas salvas e entrega para a tela
+ * exatamente os carimbos de datas e os post-its do Kanban da tarefa que você selecionou!
+ */
 class HistoryViewModel(
     private val repository: ActivityRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    // Vem da rota history/{activityId}; null quando abre pela aba "Histórico".
+    // Guarda qual tarefinha você clicou na tela (vem pelo link da rota ou seleciona a primeira)
     private val selectedId = MutableStateFlow(savedStateHandle.get<Long>(Routes.ARG_ACTIVITY_ID))
 
+    // 🌊 O Riozinho Principal (Flow) que combina as tarefas e a seleção do usuário em tempo real!
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<HistoryUiState> =
         combine(repository.observeActivities(), selectedId) { activities, id -> activities to id }
@@ -46,43 +57,45 @@ class HistoryViewModel(
             .catch { emit(HistoryUiState.Error("Não foi possível carregar o histórico.")) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HistoryUiState.Loading)
 
+    /** Quando o usuário clica em outra tarefinha no carrossel de cima */
     fun onSelectActivity(id: Long) {
         selectedId.value = id
     }
 
-    /** Adiciona uma nova sub-tarefa no Kanban da atividade */
+    /** Quando o usuário adiciona um novo post-it no Kanban */
     fun addKanbanTask(activityId: Long, title: String) {
         viewModelScope.launch {
             try {
                 repository.addKanbanTask(activityId, title)
             } catch (e: Exception) {
-                // Erro ignorado ou tratado
+                // Erro tratado
             }
         }
     }
 
-    /** Atualiza o status de uma tarefa do Kanban (Pendente, Em andamento, Concluído) */
+    /** Quando o usuário move o post-it (Pendente -> Em andamento -> Concluído) */
     fun updateKanbanTaskStatus(taskId: Long, activityId: Long, newStatus: String) {
         viewModelScope.launch {
             try {
                 repository.updateKanbanTaskStatus(taskId, activityId, newStatus)
             } catch (e: Exception) {
-                // Erro ignorado ou tratado
+                // Erro tratado
             }
         }
     }
 
-    /** Exclui uma tarefa do Kanban */
+    /** Quando o usuário joga o post-it no lixo */
     fun deleteKanbanTask(taskId: Long) {
         viewModelScope.launch {
             try {
                 repository.deleteKanbanTask(taskId)
             } catch (e: Exception) {
-                // Erro ignorado ou tratado
+                // Erro tratado
             }
         }
     }
 
+    // 🌊 Junta o riozinho de datas de carimbo com o riozinho de post-its do Kanban!
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun historyFor(activities: List<Activity>, id: Long?): Flow<HistoryUiState> {
         if (activities.isEmpty()) {

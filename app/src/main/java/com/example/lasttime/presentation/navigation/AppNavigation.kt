@@ -38,10 +38,9 @@ import com.example.lasttime.ui.theme.AppBackground
 import java.time.LocalDate
 
 /**
- * ==============================================================================
- * GERENCIADOR DE NAVEGAÇÃO
- * ==============================================================================
- * Conecta as telas (Home, Calendário e Histórico) e o modal de criação de atividade.
+ * 🐥 O Guarda de Trânsito das Telas (AppNavigation)!
+ * Este guarda diz qual tela deve aparecer quando você clica nas abas de baixo (Home, Calendário, Histórico)
+ * ou quando você clica no botão "+" para abrir o formulário flutuante!
  */
 @Composable
 fun AppNavigation(
@@ -57,12 +56,15 @@ fun AppNavigation(
     val categories by homeViewModel.categories.collectAsStateWithLifecycle()
     val availableCategories = categories.ifEmpty { listOf("Trabalho", "Pessoal", "Plantas") }
 
+    // Controla se o formulário flutuante de criar tarefa está aberto
     var showAddDialog by remember { mutableStateOf(false) }
+
+    // Se o usuário clicou em uma data no calendário, guarda ela aqui para colocar no formulário!
     var selectedCalendarDate by remember { mutableStateOf<LocalDate?>(null) }
 
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Mostra as mensagens em formato de Toast/Snackbar
+    // Mostra as mensagens flutuantes na tela (ex: "Atividade salva com sucesso.")
     LaunchedEffect(Unit) {
         homeViewModel.messages.collect { snackbarHostState.showSnackbar(it) }
     }
@@ -78,6 +80,7 @@ fun AppNavigation(
             .background(AppBackground),
         contentWindowInsets = WindowInsets.statusBars,
         bottomBar = {
+            // A barra inferior com os botões das abas
             MemineBottomBar(
                 currentTab = currentTab,
                 onTabSelected = { tab ->
@@ -101,12 +104,13 @@ fun AppNavigation(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
         ) {
+            // As estradas (rotas) que levam a cada tela
             NavHost(
                 navController = navController,
                 startDestination = Routes.HOME,
                 modifier = Modifier.fillMaxSize()
             ) {
-                // Rota da Home
+                // 1. A estrada que leva para a Tela Inicial (Home)
                 composable(Routes.HOME) {
                     HomeScreen(
                         viewModel = homeViewModel,
@@ -116,7 +120,7 @@ fun AppNavigation(
                     )
                 }
 
-                // Rota do Calendário
+                // 2. A estrada que leva para a Tela do Calendário
                 composable(Routes.CALENDAR) {
                     CalendarScreen(
                         onAddActivityForDate = { date ->
@@ -126,7 +130,7 @@ fun AppNavigation(
                     )
                 }
 
-                // Rota do Histórico
+                // 3. A estrada que leva para a Tela de Histórico & Kanban
                 composable(Routes.HISTORY) {
                     HistoryScreen(
                         onBackClick = if (navController.previousBackStackEntry != null) {
@@ -135,7 +139,7 @@ fun AppNavigation(
                     )
                 }
 
-                // Rota do Histórico com ID específico
+                // 4. A estrada que leva para o Histórico de uma atividade específica
                 composable(
                     route = Routes.HISTORY_DETAIL,
                     arguments = listOf(navArgument(Routes.ARG_ACTIVITY_ID) { type = NavType.LongType })
@@ -146,7 +150,7 @@ fun AppNavigation(
                 }
             }
 
-            // Modal para Criar Atividade (injetando a data selecionada do calendário se houver)
+            // ➕ O formulário flutuante que aparece quando você clica em criar tarefa
             if (showAddDialog) {
                 AddActivityDialog(
                     onDismiss = {
@@ -169,7 +173,7 @@ fun AppNavigation(
     }
 }
 
-/** Função utilitária para trocar de aba */
+/** Função utilitária para trocar de aba suavemente */
 private fun NavHostController.navigateToTab(route: String) {
     navigate(route) {
         popUpTo(Routes.HOME) {
