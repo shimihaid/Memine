@@ -1,6 +1,6 @@
 # Memine ⏱️ - Aplicativo Android de Controle de Atividades
 
-**LastTime** é um aplicativo Android em Kotlin projetado para acompanhar o tempo decorrido desde a última vez em que você realizou uma atividade (ex: *regar plantas*, *pagar contas*, *cortar o cabelo*).
+**Menine** é um aplicativo Android em Kotlin projetado para acompanhar o tempo decorrido desde a última vez em que você realizou uma atividade (ex: *regar plantas*, *pagar contas*, *cortar o cabelo*).
 
 ---
 
